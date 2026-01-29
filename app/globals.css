@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: 'Lato', sans-serif;
+    }
+
+    body {
+        @apply bg-flor-cream text-flor-charcoal antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Playfair Display', serif;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply inline-block px-8 py-3 bg-flor-primary text-white font-medium tracking-wide rounded-none transition-all duration-300 ease-out hover:bg-flor-accent hover:shadow-lg hover:-translate-y-0.5;
+    }
+
+    .btn-secondary {
+        @apply inline-block px-8 py-3 border-2 border-flor-primary text-flor-primary font-medium tracking-wide rounded-none transition-all duration-300 ease-out hover:bg-flor-primary hover:text-white;
+    }
+
+    .section-title {
+        @apply text-4xl md:text-5xl lg:text-6xl font-serif font-semibold text-flor-primary mb-4 opacity-0;
+    }
+
+    .section-subtitle {
+        @apply text-lg md:text-xl text-flor-accent font-medium tracking-wider uppercase mb-8 opacity-0;
+    }
+
+    .section-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-flor-primary to-flor-accent;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    .reveal-text {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .word-reveal {
+        display: inline-block;
+        transform: translateY(100%);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-flor-light;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-flor-accent rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-flor-primary;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-padding-top: 80px;
+}
